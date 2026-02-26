@@ -1,0 +1,25 @@
+# first_quran_task.yaml
+task: first_quran_task
+dataset_path: json
+dataset_name: null
+dataset_kwargs:
+  data_files: lm_eval/tasks/islam/first_quran_task.jsonl
+output_type: multiple_choice
+test_split: train  # since our JSONL file has no split, we use "train" as the test split
+
+# Define how to format the prompt
+doc_to_text: "Question: {{question}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\nAnswer:"
+doc_to_target: "{{answer}}"  # the correct choice letter
+doc_to_choice: ["A", "B", "C", "D"]  # the set of possible answer choices
+
+# Metrics to compute
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+  - metric: acc_norm
+    aggregation: mean
+    higher_is_better: true
+
+metadata:
+  version: 1.0
